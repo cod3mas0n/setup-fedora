@@ -108,4 +108,5 @@ throne: ## Install throne (https://throneproj.github.io/)
 	| grep -E "fedora-amd64\\.rpm" \
 	| cut -d '"' -f 4 \
 	| head -n 1 \
-	| xargs sudo dnf install -y
+	| xargs curl -x "$(SOCKS5_PROXY_URL)" -fSL -o /tmp/Throne-fedora-amd64.rpm
+	sudo rpm --force -Uvh /tmp/Throne-fedora-amd64.rpm

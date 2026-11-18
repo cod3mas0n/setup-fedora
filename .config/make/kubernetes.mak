@@ -16,7 +16,7 @@ k8s-free-lens: ## Install FreeLens IDE
 	| grep -v '\.sha256' \
 	| cut -d '"' -f 4 \
 	| head -n 1 \
-	| xargs sudo curl -x "$(SOCKS5_PROXY_URL)" -fSL -o /tmp/freelens-linux-amd64.rpm
+	| xargs curl -x "$(SOCKS5_PROXY_URL)" -fSL -o /tmp/freelens-linux-amd64.rpm
 	sudo rpm --force -Uvh /tmp/freelens-linux-amd64.rpm
 
 
