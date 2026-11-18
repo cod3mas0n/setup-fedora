@@ -77,9 +77,9 @@ v2rayn-client: ## Install V2rayN (https://github.com/2dust/v2rayN)
 THRONE_LATEST := https://api.github.com/repos/throneproj/Throne/releases/latest
 THRONE_DESKTOP_ENTRY := usr/share/applications/Throne.desktop
 
-.PHONY: throne
-throne: ## Install throne (https://throneproj.github.io/)
-	echo "## —— Installing Throne ----------------------------------------------------------------------------"
+.PHONY: throne-legacy
+throne-legacy: ## Install throne In Legacy Way (https://throneproj.github.io/)
+	echo "## —— Installing Throne in Legacy Way --------------------------------------------------------------"
 	sudo rm -rf /tmp/throne &> /dev/null | true
 	sudo mkdir -p /tmp/throne
 	curl -x "$(SOCKS5_PROXY_URL)" -fsSL ${THRONE_LATEST} \
@@ -99,3 +99,13 @@ throne: ## Install throne (https://throneproj.github.io/)
 	popd &> /dev/null && \
 	sudo chown ${USER}:${USER} /opt/Throne
 	sudo ln -fs ${PWD}/${THRONE_DESKTOP_ENTRY} /${THRONE_DESKTOP_ENTRY}
+
+.PHONY: throne
+throne: ## Install throne (https://throneproj.github.io/)
+	echo "## —— Installing Throne ----------------------------------------------------------------------------"
+	curl -x "$(SOCKS5_PROXY_URL)" -fsSL ${THRONE_LATEST} \
+	| grep "browser_download_url" \
+	| grep -E "fedora-amd64\\.rpm" \
+	| cut -d '"' -f 4 \
+	| head -n 1 \
+	| xargs sudo dnf install -y
