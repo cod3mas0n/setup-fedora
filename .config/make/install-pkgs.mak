@@ -20,7 +20,8 @@ install-packages: ## Install Essential Packages
 		cronie libssh2 sshpass NetworkManager-libnm-devel okular libgtop2-devel \
 		ShellCheck unzip libgnome cloud-init pip3 watchdog jcal \
 		asciinema flatpak ripgrep fd-find tree-sitter-cli ipcalc \
-		vim vim-nerdtree neovim python3-pip python3-virtualenv
+		vim vim-nerdtree neovim python3-pip python3-virtualenv \
+		git git-subtree
 	pip3 install -U pre-commit passlib
 	flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
