@@ -72,7 +72,7 @@ v2rayn-client: ## Install V2rayN (https://github.com/2dust/v2rayN)
 	| grep -E "v2rayN-linux-rhel-64.rpm" \
 	| cut -d '"' -f 4 \
 	| xargs sudo curl -x "$(SOCKS5_PROXY)" -fSL -o /tmp/v2rayN-linux-rhel-64.rpm
-	sudo rpm -Uvh /tmp/v2rayN-linux-rhel-64.rpm
+	sudo dnf install /tmp/v2rayN-linux-rhel-64.rpm
 
 THRONE_LATEST := https://api.github.com/repos/throneproj/Throne/releases/latest
 THRONE_DESKTOP_ENTRY := usr/share/applications/Throne.desktop
@@ -109,4 +109,4 @@ throne: ## Install throne (https://throneproj.github.io/)
 	| cut -d '"' -f 4 \
 	| head -n 1 \
 	| xargs curl -x "$(SOCKS5_PROXY)" -fSL -o /tmp/Throne-fedora-amd64.rpm
-	sudo rpm --force -Uvh /tmp/Throne-fedora-amd64.rpm
+	sudo dnf install /tmp/Throne-fedora-amd64.rpm

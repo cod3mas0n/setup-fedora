@@ -17,7 +17,7 @@ k8s-free-lens: ## Install FreeLens IDE
 	| cut -d '"' -f 4 \
 	| head -n 1 \
 	| xargs curl -x "$(SOCKS5_PROXY)" -fSL -o /tmp/freelens-linux-amd64.rpm
-	sudo rpm --force -Uvh /tmp/freelens-linux-amd64.rpm
+	sudo dnf install /tmp/freelens-linux-amd64.rpm
 
 
 .PHONY: update-k8s-repo
