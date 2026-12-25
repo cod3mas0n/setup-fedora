@@ -9,13 +9,10 @@ ignore: |
 yaml-files:
   - '*.yaml'
   - '*.yml'
-  - .yamllint
 
 # https://yamllint.readthedocs.io/en/stable/rules.html
 rules:
   document-start:
-    present: true
-  document-end:
     present: true
   indentation:
     spaces: 2

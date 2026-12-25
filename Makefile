@@ -8,14 +8,15 @@ SHELL := /bin/bash
 # Use `make USE_PROXY=1 ...` when a command needs the proxy environment.
 PROXY_HOST ?= 127.0.0.1
 PROXY_PORT ?= 10808
-HTTP_PROXY_URL ?= http://$(PROXY_HOST):$(PROXY_PORT)
-SOCKS5_PROXY_URL ?= socks5h://$(PROXY_HOST):$(PROXY_PORT)
+PROXY_URL ?= $(PROXY_HOST):$(PROXY_PORT)
+
 USE_PROXY ?= 0
 ifeq ($(USE_PROXY),1)
-export http_proxy := $(HTTP_PROXY_URL)
-export https_proxy := $(HTTP_PROXY_URL)
-export HTTP_PROXY := $(HTTP_PROXY_URL)
-export HTTPS_PROXY := $(HTTP_PROXY_URL)
+export http_proxy := http://$(PROXY_URL)
+export https_proxy := http://$(PROXY_URL)
+export HTTP_PROXY := http://$(PROXY_URL)
+export HTTPS_PROXY := http://$(PROXY_URL)
+export SOCKS5_PROXY := socks5h://$(PROXY_URL)
 endif
 
 # Installation targets modify the system and should run sequentially by default.

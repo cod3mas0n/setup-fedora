@@ -40,8 +40,6 @@ invocation when needed. The default endpoint is `127.0.0.1:10808`:
 make USE_PROXY=1 PROXY_HOST=192.168.1.10 PROXY_PORT=1080 programming
 ```
 
-`HTTP_PROXY_URL` and `SOCKS5_PROXY_URL` can also be overridden directly.
-
 ## Resources
 
 - [dnf configurations](https://dnf.readthedocs.io/en/latest/conf_ref.html)

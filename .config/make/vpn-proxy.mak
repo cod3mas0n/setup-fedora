@@ -30,7 +30,7 @@ NEKORAY_DESKTOP_ENTRY := usr/share/applications/nekoray.desktop
 # 	echo "## —— Installing Nekoray From Source ---------------------------------------------------------------"
 # 	sudo rm -rf /tmp/nekoray &> /dev/null | true
 # 	sudo mkdir -p /tmp/nekoray
-# 	curl -x "$(SOCKS5_PROXY_URL)" -fsSL ${NEKORAY_LATEST} \
+# 	curl -x "$(SOCKS5_PROXY)" -fsSL ${NEKORAY_LATEST} \
 # 	| grep "browser_download_url" \
 # 	| grep -E "linux64.zip" \
 # 	| cut -d '"' -f 4 \
@@ -38,7 +38,7 @@ NEKORAY_DESKTOP_ENTRY := usr/share/applications/nekoray.desktop
 # 	| tee /tmp/nekoray_url.txt && \
 # 	\
 # 	pushd /tmp/nekoray &> /dev/null && \
-# 	sudo curl -x "$(SOCKS5_PROXY_URL)" -fSLO "$$(cat /tmp/nekoray_url.txt)" && \
+# 	sudo curl -x "$(SOCKS5_PROXY)" -fSLO "$$(cat /tmp/nekoray_url.txt)" && \
 # 	\
 # 	zipfile="$$(basename $$(cat /tmp/nekoray_url.txt))" && \
 # 	sudo unzip -o "$$zipfile" && \
@@ -55,11 +55,11 @@ NEKORAY_DESKTOP_ENTRY := usr/share/applications/nekoray.desktop
 # .PHONY: hiddify-client
 # hiddify-client: ## Install Hiddify (https://hiddify.com)
 # 	echo "## —— Installing Hiddify Client -------------------------------------------------------------------"
-# 	curl -x "$(SOCKS5_PROXY_URL)" -fsSL ${HIDDIFY_LATEST} \
+# 	curl -x "$(SOCKS5_PROXY)" -fsSL ${HIDDIFY_LATEST} \
 # 	| grep "browser_download_url" \
 # 	| grep -E "Hiddify-rpm-x64.rpm" \
 # 	| cut -d '"' -f 4 \
-# 	| xargs sudo curl -x "$(SOCKS5_PROXY_URL)" -fSL -o /tmp/Hiddify-rpm-x64.rpm
+# 	| xargs sudo curl -x "$(SOCKS5_PROXY)" -fSL -o /tmp/Hiddify-rpm-x64.rpm
 # 	sudo rpm -Uvh /tmp/Hiddify-rpm-x64.rpm
 
 V2RAYN_LATEST := https://api.github.com/repos/2dust/v2rayN/releases/latest
@@ -67,11 +67,11 @@ V2RAYN_LATEST := https://api.github.com/repos/2dust/v2rayN/releases/latest
 .PHONY: v2rayn-client
 v2rayn-client: ## Install V2rayN (https://github.com/2dust/v2rayN)
 	echo "## —— Installing V2rayN Client --------------------------------------------------------------------"
-	curl -x "$(SOCKS5_PROXY_URL)" -fsSL ${V2RAYN_LATEST} \
+	curl -x "$(SOCKS5_PROXY)" -fsSL ${V2RAYN_LATEST} \
 	| grep "browser_download_url" \
 	| grep -E "v2rayN-linux-rhel-64.rpm" \
 	| cut -d '"' -f 4 \
-	| xargs sudo curl -x "$(SOCKS5_PROXY_URL)" -fSL -o /tmp/v2rayN-linux-rhel-64.rpm
+	| xargs sudo curl -x "$(SOCKS5_PROXY)" -fSL -o /tmp/v2rayN-linux-rhel-64.rpm
 	sudo rpm -Uvh /tmp/v2rayN-linux-rhel-64.rpm
 
 THRONE_LATEST := https://api.github.com/repos/throneproj/Throne/releases/latest
@@ -82,7 +82,7 @@ throne-legacy: ## Install throne In Legacy Way (https://throneproj.github.io/)
 	echo "## —— Installing Throne in Legacy Way --------------------------------------------------------------"
 	sudo rm -rf /tmp/throne &> /dev/null | true
 	sudo mkdir -p /tmp/throne
-	curl -x "$(SOCKS5_PROXY_URL)" -fsSL ${THRONE_LATEST} \
+	curl -x "$(SOCKS5_PROXY)" -fsSL ${THRONE_LATEST} \
 	| grep "browser_download_url" \
 	| grep -E "linux-amd64.zip" \
 	| cut -d '"' -f 4 \
@@ -90,7 +90,7 @@ throne-legacy: ## Install throne In Legacy Way (https://throneproj.github.io/)
 	| tee /tmp/throne_url.txt && \
 	\
 	pushd /tmp/throne &> /dev/null && \
-	sudo curl -x "$(SOCKS5_PROXY_URL)" -fSLO "$$(cat /tmp/throne_url.txt)" && \
+	sudo curl -x "$(SOCKS5_PROXY)" -fSLO "$$(cat /tmp/throne_url.txt)" && \
 	\
 	zipfile="$$(basename $$(cat /tmp/throne_url.txt))" && \
 	sudo unzip -o "$$zipfile" && \
@@ -103,10 +103,10 @@ throne-legacy: ## Install throne In Legacy Way (https://throneproj.github.io/)
 .PHONY: throne
 throne: ## Install throne (https://throneproj.github.io/)
 	echo "## —— Installing Throne ----------------------------------------------------------------------------"
-	curl -x "$(SOCKS5_PROXY_URL)" -fsSL ${THRONE_LATEST} \
+	curl -x "$(SOCKS5_PROXY)" -fsSL ${THRONE_LATEST} \
 	| grep "browser_download_url" \
 	| grep -E "fedora-amd64\\.rpm" \
 	| cut -d '"' -f 4 \
 	| head -n 1 \
-	| xargs curl -x "$(SOCKS5_PROXY_URL)" -fSL -o /tmp/Throne-fedora-amd64.rpm
+	| xargs curl -x "$(SOCKS5_PROXY)" -fSL -o /tmp/Throne-fedora-amd64.rpm
 	sudo rpm --force -Uvh /tmp/Throne-fedora-amd64.rpm
